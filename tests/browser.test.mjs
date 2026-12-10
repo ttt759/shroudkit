@@ -198,6 +198,18 @@ test('production on a subpath runs all four tools without external requests or c
   await find('vault-run').click();
   const again = await download('vault-download');
   assert.notEqual(again.suggestedFilename(), sealed.suggestedFilename());
+  await find('vault-generate').click();
+  assert.equal(await find('vault-download').count(), 0);
+  await find('vault-run').click();
+  await find('vault-download').waitFor();
+  await find('vault-password').fill(password);
+  assert.equal(await find('vault-download').count(), 0);
+  await find('vault-confirm').fill(password);
+  await find('vault-run').click();
+  await find('vault-download').waitFor();
+  await find('vault-confirm').fill('different confirmation');
+  assert.equal(await find('vault-download').count(), 0);
+  await find('vault-confirm').fill(password);
   await find('vault-anonymous').uncheck();
   await find('vault-run').click();
   assert.equal((await download('vault-download')).suggestedFilename(), '虚构租房合同样本.shroud');
