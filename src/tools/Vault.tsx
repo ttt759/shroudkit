@@ -61,7 +61,7 @@ export function Vault({ t }: { t: T }) {
     setGenerated(true);
     setPassword(next);
     setConfirmation(next);
-    setMessage(undefined);
+    clearResult();
   }
 
   function copyPassword() {
@@ -148,7 +148,7 @@ export function Vault({ t }: { t: T }) {
             <span className="password-field">
               <input type={shown ? 'text' : 'password'} data-testid="vault-password" value={password}
                 disabled={!!busy} autoComplete="off" spellCheck={false} autoCapitalize="none"
-                onChange={event => { setPassword(event.target.value); setGenerated(false); setMessage(undefined); }} />
+                onChange={event => { setPassword(event.target.value); setGenerated(false); clearResult(); }} />
               <button type="button" className="icon-button" aria-label={shown ? t('隐藏密码', 'Hide password') : t('显示密码', 'Show password')}
                 title={shown ? t('隐藏密码', 'Hide password') : t('显示密码', 'Show password')} onClick={() => setShown(!shown)}>
                 {shown ? <EyeOff size={17} /> : <Eye size={17} />}</button>
@@ -164,7 +164,7 @@ export function Vault({ t }: { t: T }) {
             <label className="field"><span>{t('确认密码', 'Confirm password')}</span>
               <input type={shown ? 'text' : 'password'} data-testid="vault-confirm" value={confirmation}
                 disabled={!!busy} autoComplete="off" spellCheck={false} autoCapitalize="none"
-                onChange={event => { setConfirmation(event.target.value); setMessage(undefined); }} />
+                onChange={event => { setConfirmation(event.target.value); clearResult(); }} />
             </label>
             <div className="actions">
               <button type="button" className="button secondary" data-testid="vault-generate" disabled={!!busy} onClick={generate}>
